@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSLB explorer: what a debt-sustainability-linked coupon would have charged</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>DSLB explorer</h1>
+  <p>What would a debt-sustainability-linked coupon have charged euro-area governments, and what would it have squeezed? Pick countries, change the grid, and watch the charts move. The numbers come from the project's Excel workbook (<code>data/model.xlsx</code>), recalculated in your browser. Your changes are never saved to the workbook.</p>
+</header>
+<div class="wrap">
+  <aside>
+    <h2>Countries</h2>
+    <p class="hint">Pick one or several; they appear side by side.</p>
+    <div class="chips" id="chips"></div>
+    <div class="btns">
+      <button id="reset">Reset to the paper's settings</button>
+      <button id="download" class="primary">Download my results (Excel)</button>
+      <button id="link">Copy link with my settings</button>
+    </div>
+    <div id="changedNote" class="hint"></div>
+    <div id="controls"></div>
+  </aside>
+  <main>
+    <div id="status" class="status">Loading the workbook&hellip;</div>
+    <div class="bar" id="viewbar" style="display:none">
+      <label><input type="checkbox" id="sameScale" checked> Same vertical scale for every country (percentage charts)</label>
+    </div>
+    <div id="cards" class="grid"></div>
+    <footer id="foot" style="display:none">
+      <p><strong>How to read this.</strong> The squeezable pool is spending a finance minister can cut within a year without changing a law: public investment, subsidies and procurement. Interest is paid first. The grid adds a step-up to the coupon on the whole debt stack, so the bill rises by the red area. The last chart shows how much of the pool the step-up uses, averaged over the window you choose; a quarter is severe, half is extreme.</p>
+      <p><strong>Limits.</strong> This is a what-if run on past data, not a forecast. It assumes governments behave as they did, it does not feed the extra interest back into debt or growth, and the 25% and 50% lines are judgements. Settings in red differ from the paper. Years run 1999 to 2013.</p>
+      <p>Data: Eurostat (government finance, spending by function), BIS (credit gap), ECB (TARGET balances). The model workbook is in this repository; the code is released under the GNU GPL v3.</p>
+    </footer>
+  </main>
+</div>
+<script src="vendor/hyperformula.full.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
