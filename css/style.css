@@ -44,3 +44,7 @@ table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-w
 footer{margin-top:26px;font-size:12.5px;color:var(--muted);max-width:980px}
 footer p{margin:6px 0}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+
+.gridpick{margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6e6;border-radius:8px;background:#f4f8fc}
+.gridpick label{display:block;margin:4px 0;cursor:pointer}
+.gp-title{font-weight:700;margin-bottom:4px}

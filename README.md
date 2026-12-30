@@ -5,6 +5,8 @@ Pick one or several euro-area countries, change the DSLB (debt-sustainability-li
 
 **It is a what-if tool, not a forecast and not investment advice.**
 
+Two coupon grids are built into the same workbook. **v8** is the paper's grid and the default. **v9** is the revised grid from post 5 (smooth slopes instead of cliffs, a credit charge that keeps rising above the old ceiling). Use the "Which grid?" switch in the sidebar. v9's slopes were chosen after the crisis, so it is a design fix, not evidence.
+
 ## How it works
 
 - `data/model.xlsx` is the paper's Excel workbook. It is the only source of the calculations.
@@ -30,7 +32,7 @@ Replace `data/model.xlsx` with a new version of the workbook (keep the Control, 
     npm test            # re-checks the engine against the workbook's saved runs
     npm run build       # rebuilds the standalone file
 
-The test recalculates 66 parameter sets across 10 countries (5,280 checks) and compares them with the results saved in the workbook. At release: 0 mismatches.
+The test recalculates 66 parameter sets across 10 countries (5,280 checks) against the v8 results saved in the workbook, and checks v9 against an independent build of the revised grid (150 country-years) and against the workbook's own saved v9 sheet. At release: 0 mismatches.
 
 ## Licences
 

@@ -9,6 +9,11 @@
     { id: "caps", title: "Caps", text: "Ceilings that stop a push from becoming a punishment." },
     { id: "rules", title: "Rules", text: "The reward for falling debt and the pause in a contraction." },
   ];
+  const TEXT9 = {
+    fiscal: "Version 9: the charge climbs by a set number of bps for every point of debt above the step-down level (up to the upper step-up), and falling debt earns relief point by point instead of a single waiver.",
+    exposure: "Version 9: the charge ramps up from zero instead of jumping at the lower trigger.",
+    credit: "Version 9: the first few points are free, the charge then rises through a band, and it keeps rising above the band. The low-debt discount fades out as the gap grows.",
+  };
   const COLORS = { invest: "#8fa8c8", subsidies: "#d3bf8a", procurement: "#a9c7a4", paid: "#333333", step: "#b22222" };
   const state = { countries: ["GR", "IT", "PT"], params: {}, window: 2, threshold: 25, same: true };
   let model = null, charts = [], timer = null;
@@ -71,12 +76,20 @@
     num.addEventListener("input", () => set(num.value)); rng.addEventListener("input", () => set(rng.value));
     return wrap;
   }
+  const vis = (p) => p.type !== "hidden" && !(p.v8only && state.params.grid === 9) && !(p.v9only && state.params.grid !== 9);
   function buildControls() {
     const box = $("#controls"); box.innerHTML = "";
+    const gv = document.createElement("div"); gv.className = "gridpick";
+    gv.innerHTML = '<div class="gp-title">Which grid?</div>' +
+      '<label><input type="radio" name="gridv" value="8"> <b>v8, the paper\'s grid</b></label>' +
+      '<label><input type="radio" name="gridv" value="9"> <b>v9, the revised grid</b></label>' +
+      '<p class="hint">v9 is the version after the incentive test (post 5): smooth slopes instead of cliffs, and a charge that keeps rising above the old credit ceiling. Its slopes were chosen after seeing the crisis, so treat it as a design fix, not a forecast.</p>';
+    for (const r of gv.querySelectorAll("input")) { r.checked = Number(r.value) === (state.params.grid || 8); r.addEventListener("change", () => { state.params.grid = Number(r.value); buildControls(); schedule(); }); }
+    box.appendChild(gv);
     for (const g of GROUPS) {
       const d = document.createElement("details"); d.open = g.id === "fiscal" || g.id === "caps";
-      d.innerHTML = "<summary>" + g.title + '</summary><p class="hint">' + g.text + "</p>";
-      for (const p of PARAMS.filter((q) => q.group === g.id)) d.appendChild(field(p));
+      d.innerHTML = "<summary>" + g.title + '</summary><p class="hint">' + g.text + (state.params.grid === 9 && TEXT9[g.id] ? " " + TEXT9[g.id] : "") + "</p>";
+      for (const p of PARAMS.filter((q) => q.group === g.id && vis(q))) d.appendChild(field(p));
       box.appendChild(d);
     }
     const v = document.createElement("details"); v.open = true;
@@ -154,7 +167,7 @@
       const name = COUNTRIES.find((c) => c[0] === d.code)[1]; const yrs = d.rows.map((r) => String(r.year));
       const card = document.createElement("div"); card.className = "card";
       const r07 = d.rows.find((r) => r.year === 2007);
-      card.innerHTML = "<h3>" + name + '</h3><p class="sub">' + (d.crisis ? "Crisis year " + d.crisis : "Control: no crisis") + "</p>" +
+      card.innerHTML = "<h3>" + name + '</h3><p class="sub">' + (d.crisis ? "Crisis year " + d.crisis : "Control: no crisis") + " &middot; grid " + (state.params.grid === 9 ? "v9 (revised)" : "v8 (paper)") + "</p>" +
         "<h4>The money: what could be cut, and what interest takes (EUR bn)</h4><div class=\"chartbox\"><canvas></canvas></div>" +
         "<h4>Interest as a share of the squeezable pool</h4><div class=\"chartbox\"><canvas></canvas></div>" +
         "<h4>How hard the step-up pushes (share of pool used)</h4><div class=\"chartbox\"><canvas></canvas></div>" +

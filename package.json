@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "description": "Interactive explorer for the debt-sustainability-linked bond (DSLB) model in the euro-crisis paper",
   "license": "GPL-3.0-only",
-  "scripts": { "test": "node test/harness.js", "build": "node tools/build-standalone.js", "serve": "python3 -m http.server 8000" },
+  "scripts": { "test": "node test/harness.js && node test/harness_v9.js", "build": "node tools/build-standalone.js", "serve": "python3 -m http.server 8000" },
   "dependencies": { "hyperformula": "3.5.0", "xlsx": "0.18.5" }
 }
